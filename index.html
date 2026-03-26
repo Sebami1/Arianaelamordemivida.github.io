@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI';
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+text-align:center;
+overflow-x:hidden; /* ✅ YA HAY SCROLL */
+}
+
+/* INICIO */
+.inicio{
+position:fixed;
+top:0;left:0;
+width:100%;
+height:100%;
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:10;
+}
+
+.inicio button{
+padding:20px 40px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4d6d;
+}
+
+/* CONTENIDO */
+.portada{
+min-height:120vh; /* 🔥 permite bajar */
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+.contenido{
+max-width:500px;
+padding:20px;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+/* TEXTO */
+.mensaje{
+font-size:18px;
+line-height:1.7;
+min-height:120px;
+}
+
+/* IMAGEN */
+.img-portada{
+width:220px;
+border-radius:20px;
+margin:20px 0;
+}
+
+/* BOTONES */
+.btn,.btn-secreto{
+margin-top:10px;
+padding:12px 25px;
+border-radius:25px;
+cursor:pointer;
+border:none;
+}
+
+.btn{
+background:white;
+color:#ff4d6d;
+text-decoration:none;
+}
+
+.btn-secreto{
+background:transparent;
+border:2px solid white;
+color:white;
+}
+
+/* MUSICA */
+.music{
+position:fixed;
+top:10px;
+right:10px;
+background:white;
+color:#ff4d6d;
+padding:10px;
+border-radius:50%;
+cursor:pointer;
+}
+
+/* CARTA */
+.carta{display:none;margin-top:10px;}
+
+/* ❤️ CORAZONES FLOTANDO */
+.heart{
+position:fixed;
+bottom:-10px;
+font-size:20px;
+animation:subir 6s linear infinite;
+opacity:0.8;
+}
+
+@keyframes subir{
+0%{transform:translateY(0);}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+
+/* 📱 RESPONSIVE */
+@media(max-width:600px){
+.mensaje{font-size:16px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- INICIO -->
+<div class="inicio">
+<button onclick="entrar()">Abrir ❤️</button>
+</div>
+
+<!-- MUSICA -->
+<audio id="music" loop>
+<source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music" onclick="toggleMusic()">🎵</div>
+
+<!-- CONTENIDO -->
+<div class="portada" id="contenido">
+<div class="contenido">
+
+<h1>Feliz 2 Meses ❤️</h1>
+
+<p id="texto" class="mensaje"></p>
+
+<img src="imagenes/portada.jpeg" class="img-portada">
+
+<button onclick="carta()" class="btn-secreto">Tócame 💌</button>
+
+<p id="carta" class="carta">
+Perdón si hoy no fue perfecto… pero contigo todo vale ❤️
+</p>
+
+<a href="recuerdos.html" class="btn">Ver recuerdos 💌</a>
+
+</div>
+</div>
+
+<!-- ❤️ CORAZONES FLOTANDO (MEJORADOS) -->
+<div class="heart" style="left:10%">❤️</div>
+<div class="heart" style="left:25%">💖</div>
+<div class="heart" style="left:40%">❤️</div>
+<div class="heart" style="left:60%">💘</div>
+<div class="heart" style="left:80%">❤️</div>
+
+<script>
+
+/* ENTRAR */
+function entrar(){
+document.querySelector(".inicio").style.display="none";
+document.getElementById("contenido").style.display="flex";
+typeWriter();
+}
+
+/* TEXTO */
+let texto="Sé que no podremos vernos hoy... pero nunca dudes lo especial que es este día para mí. Cada mes contigo soy más feliz ❤️";
+let i=0;
+
+function typeWriter(){
+if(i<texto.length){
+document.getElementById("texto").innerHTML+=texto.charAt(i);
+i++;
+setTimeout(typeWriter,35);
+}
+}
+
+/* MUSICA */
+function toggleMusic(){
+let m=document.getElementById("music");
+m.paused ? m.play() : m.pause();
+}
+
+/* 💥 CARTA + EXPLOSIÓN PRO */
+function carta(){
+document.getElementById("carta").style.display="block";
+
+for(let i=0;i<30;i++){
+let h=document.createElement("div");
+h.innerHTML="❤️";
+h.style.position="fixed";
+h.style.left=Math.random()*100+"vw";
+h.style.top="50%";
+h.style.fontSize=(20+Math.random()*20)+"px";
+h.style.transition="all 2s ease-out";
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.style.transform=`translate(${Math.random()*200-100}px, -200px)`;
+h.style.opacity="0";
+},50);
+
+setTimeout(()=>h.remove(),2000);
+}
+}
+</script>
+
+</body>
+</html>
